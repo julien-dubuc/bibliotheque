@@ -11,10 +11,17 @@ Les livres se parcourent par couvertures ou sur une étagère, par catégorie, o
 - **Deux vues** : couvertures (par défaut) et étagère de tranches, avec un néon par catégorie.
 - **Recherche** `Ctrl K` (ou `Cmd K`, ou `/`) : titre, auteur, idée ou besoin, tolérante aux fautes de frappe.
 - **Fiche livre** : grande couverture, résumé, idées retenues, besoins associés, livres proches, lien Amazon, navigation au clavier (← →).
-- **Une page par livre** (`livre/<identifiant>/`) pour le référencement et le partage de liens.
+- **Une page par livre** (`livre/<identifiant>/`) et **une page par thème** (`categorie/<thème>/`) pour le référencement et le partage de liens.
+- Mur de couvertures animé en ouverture, couvertures en WebP, polices hébergées sur le site (aucun appel externe).
 - Thème clair ou sombre, adapté au mobile.
 
 Site statique en HTML, CSS et JavaScript, sans dépendance ni framework.
+
+## Mettre à jour
+
+1. Modifier `books.js` (et déposer la couverture dans `covers/<identifiant>.jpg`).
+2. Si une couverture a changé : `npm install --no-save sharp` (une fois), puis `node images.mjs`.
+3. `node build.mjs` : régénère les pages, le sitemap et les balises SEO.
 
 ## Auteur
 

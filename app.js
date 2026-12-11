@@ -21,6 +21,7 @@
   const strip = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  const slugify = (s) => strip(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   const slug = (b) => strip(b.title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   const plural = (n, a, b) => n + " " + (n > 1 ? b : a);
   const tagLabel = (t) => TAGS[t] || t;
@@ -70,7 +71,8 @@
   }
 
   /* ---------- Couvertures : uniquement tes images, dans covers/<id>.jpg ---------- */
-  const coverUrl = (b) => b.cover || "covers/" + b.id + ".jpg";
+  // Version WebP légère (générée par images.mjs), avec repli sur le JPG.
+  const coverUrl = (b) => b.cover || "covers/" + b.id + ".webp";
 
   function fallbackCover(b) {
     const cat = catById[b.cat] || { hue: 30 };
@@ -94,6 +96,7 @@
     img.decoding = "async";
     img.alt = "Couverture de " + b.title;
     img.onload = () => { if (img.naturalWidth > 40) { box.innerHTML = ""; box.appendChild(img); } };
+    img.onerror = () => { if (!b.cover && /\.webp$/.test(img.src)) img.src = "covers/" + b.id + ".jpg"; };
     img.src = coverUrl(b); // si le fichier n'existe pas, la couverture de remplacement reste affichée
   }
 
@@ -102,6 +105,13 @@
         entries.forEach((e) => { if (e.isIntersecting) { loadCover(e.target); io.unobserve(e.target); } });
       }, { rootMargin: "400px" })
     : null;
+
+  const revealIO = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); revealIO.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" })
+    : null;
+  const revealed = new Set();
 
   /* ---------- État & filtre ---------- */
   const state = { view: "covers", filter: null };
@@ -150,7 +160,7 @@
       const sec = el("section", { class: "shelf" }, [
         el("div", { class: "shelf-head" }, [
           el("span", { class: "n", text: String(i + 1).padStart(2, "0") }),
-          el("h3", { text: c.label }),
+          el("h3", {}, [el("a", { href: "categorie/" + slugify(c.label) + "/", text: c.label, class: "shelf-link" })]),
           el("span", { class: "c", text: plural(list.length, "livre", "livres") })
         ])
       ]);
@@ -188,6 +198,8 @@
       }
       sec.style.setProperty("--hue", c.hue);
       sec.style.setProperty("--d", (i * 1.3) + "s");
+      if (!revealIO || revealed.has(c.id)) sec.classList.add("seen");
+      else { revealIO.observe(sec); sec.addEventListener("transitionend", () => revealed.add(c.id), { once: true }); }
       lib.appendChild(sec);
     });
     applyFilter();
@@ -241,6 +253,31 @@
       lb.addEventListener("click", () => setFilter({ type: "cat", id: c.id, label: c.label }, true));
       legend.appendChild(el("li", {}, [lb]));
     });
+  }
+
+  /* Mur de couvertures qui défile doucement derrière le titre (décoratif). */
+  function renderWall() {
+    const wall = $("heroWall");
+    if (!wall) return;
+    const list = BOOKS.filter((b) => !b.cover).slice();
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    list.length = Math.min(list.length, 18); // de quoi remplir le mur sans tout charger
+    const cols = [[], [], []];
+    list.forEach((b, i) => cols[i % 3].push(b));
+    let pending = 0;
+    cols.forEach((books) => {
+      const col = el("div", { class: "col" });
+      books.concat(books).forEach((b) => { // doublé pour une boucle sans à-coup
+        const img = new Image();
+        img.alt = ""; img.decoding = "async"; img.loading = "lazy";
+        img.width = 400; img.height = 600;
+        pending++; img.onload = img.onerror = () => { if (--pending === 0) wall.classList.add("on"); };
+        img.src = coverUrl(b);
+        col.appendChild(img);
+      });
+      wall.appendChild(col);
+    });
+    setTimeout(() => wall.classList.add("on"), 1500);
   }
 
   function renderIdeas() {
@@ -309,6 +346,7 @@
 
     const cta = $("bCta"); cta.innerHTML = "";
     cta.appendChild(el("a", { class: "btn primary big", href: amazonUrl(b), target: "_blank", rel: "noopener sponsored nofollow", html: "Voir sur Amazon <span aria-hidden=\"true\">→</span>" }));
+    if (SITE.affiliateTag) cta.appendChild(el("small", { class: "aff", text: "Lien affilié" }));
     if (b.site) cta.appendChild(el("a", { class: "btn", href: b.site, target: "_blank", rel: "noopener", text: "Site de l'auteur" }));
     const share = el("button", { class: "btn icon", type: "button", title: "Copier le lien", "aria-label": "Copier le lien", html: LINK_ICON });
     share.addEventListener("click", () => {
@@ -543,6 +581,13 @@
   $("randomBtn").addEventListener("click", randomBook);
 
   /* ---------- Divers ---------- */
+  // Le logo ramène tout en haut de la page (la barre de navigation est collante : un simple #top ne suffit pas).
+  document.querySelector(".brand").addEventListener("click", (e) => {
+    if (!plain(e)) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+  });
   $("vShelf").addEventListener("click", () => setView("shelf"));
   $("vCovers").addEventListener("click", () => setView("covers"));
   $("clearFilter").addEventListener("click", () => { state.filter = null; applyFilter(); });
@@ -559,7 +604,7 @@
         const legal = [];
     if (SITE.affiliateTag) legal.unshift("Les liens vers Amazon sont des liens affiliés : en tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour toi.");
     $("legal").textContent = legal.join(" ");
-    renderHero(); renderIdeas(); renderSocial(); renderLibrary();
+    renderHero(); renderWall(); renderIdeas(); renderSocial(); renderLibrary();
     const m = /^#livre-(.+)$/.exec(location.hash);
     if (m && byId[m[1]]) openBook(byId[m[1]], null);
   }

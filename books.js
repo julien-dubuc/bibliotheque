@@ -13,6 +13,8 @@ window.SITE = {
   url: "https://julien-dubuc.github.io/bibliotheque/",
 
   affiliateTag: "juliendubuc14-21",
+  // Email de contact affiché dans les mentions légales
+  email: "ieronavis@gmail.com",
   amazonDomain: "amazon.fr",
 
   links: {
