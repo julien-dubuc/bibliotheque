@@ -108,6 +108,30 @@ window.BOOKS = [
     q: "Make Your Bed"
   },
 
+  {
+    title: "Do It Today", author: "Darius Foroux", cat: "mental", tags: ["discipline", "habitudes", "motivation"],
+    summary: "Darius Foroux s'attaque à la procrastination avec des conseils concrets pour agir tout de suite et mieux gérer son attention.",
+    retain: [
+      "Ne pas attendre : commencer maintenant.",
+      "Contrôler son attention et éviter les distractions. Donner moins d'attention au téléphone, qui fonctionne comme une drogue.",
+      "Lire plus au lieu de scroller.",
+      "Faire le bilan de sa journée avant de dormir pour être en paix et prêt pour le lendemain.",
+      "Arrêter de consommer des informations qui ne servent pas positivement."
+    ],
+    q: "Do It Today Darius Foroux", site: "https://dariusforoux.com"
+  },
+  {
+    title: "Deep Work", author: "Cal Newport", cat: "mental", tags: ["discipline", "presence", "habitudes"],
+    summary: "Cal Newport défend la concentration sans distraction sur une tâche exigeante comme une compétence rare, de plus en plus précieuse.",
+    retain: [
+      "Apprendre demande une attention continue. Savoir apprendre vite et s'adapter est vital.",
+      "Si on ne produit pas, on ne réussit pas. Travailler dur procure une plus grande joie.",
+      "Quand on travaille, on travaille à fond. Quand on a fini, on arrête tout.",
+      "Attention à l'autopilote, qui nous fait agir comme des robots et nous vole le moment présent."
+    ],
+    q: "Deep Work Cal Newport", site: "https://calnewport.com"
+  },
+
   /* ---------- Militaire ---------- */
   {
     title: "Stick Action Spéciale", author: "Alexandre Alex", cat: "armee", tags: ["discipline", "resilience", "entrepreneuriat", "strategie"],
@@ -325,6 +349,44 @@ window.BOOKS = [
     ],
     q: "The Psychology of Money", site: "https://www.morganhousel.com"
   },
+  {
+    title: "Think and Grow Rich", author: "Napoleon Hill", cat: "argent", tags: ["argent", "croyances", "reves", "peur"],
+    summary: "Napoleon Hill présente les principes de réussite tirés de ses entretiens avec de grands entrepreneurs américains.",
+    retain: [
+      "Une pensée est une vérité : tout ce à quoi l'on pense peut devenir réalité. Transformer ses rêves en réalité, sans se créer de limites dans l'esprit.",
+      "Répéter, répéter et répéter encore pour apprendre. Inutile d'avoir les plus beaux outils si on ne sait pas s'en servir.",
+      "Combattre ses peurs : un homme sans peur réussit dans tout ce qu'il fait.",
+      "Le succès n'a pas besoin d'explication. La joie se trouve dans l'action, pas dans la possession.",
+      "Désirer le changement dans sa vie. Ne jamais se victimiser, ne jamais se croire malade, ne pas suggérer de négativité.",
+      "Nous allons mourir, donc autant vivre."
+    ],
+    q: "Think and Grow Rich Napoleon Hill", site: "https://www.naphill.org"
+  },
+  {
+    title: "L'argent et l'abondance", author: "Lise Bourbeau", cat: "argent", tags: ["argent", "croyances", "presence"],
+    summary: "Dans la collection « Écoute ton corps », Lise Bourbeau explore notre rapport à l'argent et à l'abondance.",
+    retain: [
+      "Donne et tu recevras.",
+      "Être intelligent, c'est savoir quoi faire à un instant précis, sans forcément l'avoir appris à l'avance.",
+      "Croire en sa capacité de créer.",
+      "Vivre l'instant présent : rien d'autre n'existe.",
+      "L'argent est un moyen d'échange. Ne jamais abandonner."
+    ],
+    q: "L'argent et l'abondance Lise Bourbeau", site: "https://www.lisebourbeau.com"
+  },
+  {
+    title: "Jeff Bezos", author: "Chris McNab", cat: "argent", tags: ["entrepreneuriat", "strategie", "argent"],
+    summary: "Chris McNab retrace le parcours du fondateur d'Amazon et sa façon de bâtir une entreprise.",
+    retain: [
+      "Être obsédé par la satisfaction des clients.",
+      "Innover et investir au lieu d'attendre. Practice makes perfect.",
+      "Agir pour maximiser ses chances de succès et être un leader sûr de lui.",
+      "Trop de communication signale un dysfonctionnement : trop de blabla ralentit.",
+      "Il y a peut-être des limites, mais ne pas s'en soucier."
+    ],
+    q: "Jeff Bezos Chris McNab"
+  },
+
   {
     title: "L'autoroute du millionnaire", author: "MJ DeMarco", cat: "argent", tags: ["argent", "entrepreneuriat", "strategie"],
     summary: "DeMarco oppose la voie lente (épargner pendant quarante ans) à la voie rapide : bâtir une entreprise qui crée de la valeur.",
