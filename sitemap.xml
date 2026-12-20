@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://julien-dubuc.github.io/bibliotheque/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://julien-dubuc.github.io/bibliotheque/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/never-finished/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/never-finished.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/can-t-hurt-me/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/can-t-hurt-me.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/make-your-bed/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/make-your-bed.jpg</image:loc></image:image></url>
@@ -9,7 +9,7 @@
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/stick-action-speciale/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/stick-action-speciale.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/chef-de-guerre/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/chef-de-guerre.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/soldat-de-l-ombre/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/soldat-de-l-ombre.jpg</image:loc></image:image></url>
-  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/conquering-the-impossible/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/conquering-the-impossible.jpg</image:loc></image:image></url>
+  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/conquering-the-impossible/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/conquering-the-impossible.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/votre-sante-optimisee/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/votre-sante-optimisee.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/run-or-die/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/run-or-die.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/finding-ultra/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/finding-ultra.jpg</image:loc></image:image></url>
@@ -43,10 +43,11 @@
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/l-homme-qui-voulait-etre-heureux/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/l-homme-qui-voulait-etre-heureux.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/siddhartha/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/siddhartha.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/l-alchimiste/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/l-alchimiste.jpg</image:loc></image:image></url>
-  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/1984/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/1984.jpg</image:loc></image:image></url>
+  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/1984/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/1984.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/vingt-mille-lieues-sous-les-mers/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/vingt-mille-lieues-sous-les-mers.jpg</image:loc></image:image></url>
-  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/les-cavernes-d-acier/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/les-cavernes-d-acier.jpg</image:loc></image:image></url>
-  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/a-la-poursuite-des-slans/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/a-la-poursuite-des-slans.jpg</image:loc></image:image></url>
+  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/les-cavernes-d-acier/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/les-cavernes-d-acier.jpg</image:loc></image:image></url>
+  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/la-voie-martienne/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/la-voie-martienne.jpg</image:loc></image:image></url>
+  <url><loc>https://julien-dubuc.github.io/bibliotheque/livre/a-la-poursuite-des-slans/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://julien-dubuc.github.io/bibliotheque/covers/a-la-poursuite-des-slans.jpg</image:loc></image:image></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/mental-discipline/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/militaire/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/sport-sante-aventure/</loc><lastmod>2026-12-11</lastmod></url>
@@ -56,5 +57,5 @@
   <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/philosophie-spiritualite/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/histoire-societe/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/romans-fables/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/science-fiction/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://julien-dubuc.github.io/bibliotheque/categorie/science-fiction/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

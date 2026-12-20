@@ -7,7 +7,7 @@ Les livres se parcourent par couvertures ou sur une étagère, par catégorie, o
 
 ## Ce que fait le site
 
-- **46 livres** classés en 10 catégories, chacun avec un résumé court et les idées gardées.
+- **47 livres** classés en 10 catégories, chacun avec un résumé court et les idées gardées.
 - **Deux vues** : couvertures (par défaut) et étagère de tranches, avec un néon par catégorie.
 - **Recherche** `Ctrl K` (ou `Cmd K`, ou `/`) : titre, auteur, idée ou besoin, tolérante aux fautes de frappe.
 - **Fiche livre** : grande couverture, résumé, idées retenues, besoins associés, livres proches, lien Amazon, navigation au clavier (← →).

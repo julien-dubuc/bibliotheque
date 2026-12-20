@@ -586,6 +586,18 @@ window.BOOKS = [
     q: "The Caves of Steel Asimov"
   },
   {
+    title: "La voie martienne", author: "Isaac Asimov", cat: "sf", tags: ["societe", "liberte", "peur", "resilience"],
+    summary: "Un recueil de nouvelles d'Asimov. Dans celle qui lui donne son titre, les colons de Mars, menacés d'être privés d'eau par la Terre, partent en chercher jusqu'aux anneaux de Saturne.",
+    retain: [
+      "L'autonomie passe par l'inventivité et la rupture avec la dépendance.",
+      "Ne pas s'enfermer par peur dans un refuge de confort : on finit par croire que c'est la seule réalité possible.",
+      "Les vraies menaces viennent de ce qu'on prend pour acquis et trivial.",
+      "La survie force l'humanité à repousser ses limites : conflits liés aux ressources, exploration toujours plus lointaine de l'espace.",
+      "Les enfants sont plus instinctifs que les parents."
+    ],
+    q: "La voie martienne Isaac Asimov The Martian Way"
+  },
+  {
     title: "À la poursuite des Slans", author: "A. E. van Vogt", cat: "sf", tags: ["societe", "peur"],
     summary: "Jommy Cross, jeune télépathe de la race des Slans, est pourchassé par des humains qui les craignent.",
     retain: [
