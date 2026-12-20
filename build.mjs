@@ -36,6 +36,7 @@ const BASE = (SITE.url || "").replace(/\/?$/, "/");
 if (!/^https?:\/\//.test(BASE)) { console.error("SITE.url manquant ou invalide dans books.js"); process.exit(1); }
 
 const strip = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const de = (name) => (/^[aeiou]/.test(strip(name)) ? "d'" : "de ") + name; // « d'Isaac », « de Cal »
 const slugify = (s) => strip(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 const slug = (b) => slugify(b.title);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -188,7 +189,7 @@ const homeMeta = `${socialMeta({ title: homeTitle, desc: homeDesc, url: BASE, im
 
 const homeList = usedCats.map((c) =>
   `<section class="seo-cat"><h3><a href="categorie/${c.slug}/">${esc(c.label)}</a></h3><ul>` +
-  c.books.map((b) => `<li><a href="livre/${b.id}/"><strong>${esc(b.short)}</strong></a>${b.author ? " de " + esc(b.author) : ""} — ${esc(b.summary)}</li>`).join("") +
+  c.books.map((b) => `<li><a href="livre/${b.id}/"><strong>${esc(b.short)}</strong></a>${b.author ? " " + esc(de(b.author)) : ""} — ${esc(b.summary)}</li>`).join("") +
   `</ul></section>`).join("");
 
 function fillBlock(html, name, content) {
@@ -208,7 +209,7 @@ function bookPage(b) {
   const rel = "../../";
   const url = BASE + "livre/" + b.id + "/";
   const catUrl = BASE + "categorie/" + cat.slug + "/";
-  const by = b.author ? ` de ${b.author}` : "";
+  const by = b.author && !b.short.includes(b.author) ? " " + de(b.author) : "";
   const title = `${b.short}${by} : résumé et idées à retenir`;
   const firstRetain = (b.retain || [])[0] || "";
   const desc = clip(`${b.summary} À retenir : ${firstRetain}`, 158);
@@ -271,7 +272,7 @@ function bookPage(b) {
       <div class="bp-info">
         <a class="tag" href="${rel}categorie/${cat.slug}/">${esc(cat.label)}</a>
         <h1>${esc(b.title)}</h1>
-        ${b.author ? `<p class="b-author">de ${esc(b.author)}</p>` : ""}
+        ${b.author ? `<p class="b-author">${esc(de(b.author))}</p>` : ""}
         <p class="b-summary">${esc(b.summary)}</p>
         <h2>Ce que j'en retiens</h2>
         <ul class="b-retain bp-retain">${(b.retain || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
@@ -348,7 +349,7 @@ function catPage(c) {
     <header class="cat-hero">
       <p class="kicker" style="color:var(--c)">Thème · ${plural(list.length, "livre", "livres")}</p>
       <h1>${esc(c.label)} <span>: ${list.length > 1 ? "les livres que j'ai lus" : "le livre que j'ai lu"}</span></h1>
-      <p class="intro">${list.length > 1 ? `${list.length} livres` : "Un livre"} de ma bibliothèque sur ce thème${authors.length ? `, de ${esc(authors.slice(0, 3).join(", "))}${authors.length > 3 ? " et d'autres" : ""}` : ""} : chacun résumé en quelques lignes, avec les idées que j'en garde.</p>
+      <p class="intro">${list.length > 1 ? `${list.length} livres` : "Un livre"} de ma bibliothèque sur ce thème${authors.length ? `, ${esc(de(authors.slice(0, 3).join(", ")))}${authors.length > 3 ? " et d'autres" : ""}` : ""} : chacun résumé en quelques lignes, avec les idées que j'en garde.</p>
       ${catNav(rel, c)}
     </header>
     <ol class="cat-list">
@@ -356,7 +357,7 @@ function catPage(c) {
         <a href="../../livre/${b.id}/" tabindex="-1" aria-hidden="true">${coverHtml(b, rel, { alt: "" })}</a>
         <div>
           <h2><a href="../../livre/${b.id}/">${esc(b.title)}</a></h2>
-          ${b.author ? `<p class="by">de ${esc(b.author)}</p>` : ""}
+          ${b.author ? `<p class="by">${esc(de(b.author))}</p>` : ""}
           <p class="s">${esc(b.summary)}</p>
           <ul>${(b.retain || []).slice(0, 2).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
           <a class="more" href="../../livre/${b.id}/">Tout ce que j'en retiens →</a>

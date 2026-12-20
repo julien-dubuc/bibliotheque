@@ -21,6 +21,7 @@
   const strip = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  const de = (name) => (/^[aeiou]/.test(strip(name)) ? "d'" : "de ") + name; // « d'Isaac », « de Cal »
   const slugify = (s) => strip(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   const slug = (b) => strip(b.title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   const plural = (n, a, b) => n + " " + (n > 1 ? b : a);
@@ -330,7 +331,7 @@
 
     $("bTag").textContent = cat.label;
     $("bTitle").textContent = b.title;
-    $("bAuthor").textContent = b.author ? "de " + b.author : "";
+    $("bAuthor").textContent = b.author ? de(b.author) : "";
     $("bSummary").textContent = b.summary;
     const ul = $("bRetain"); ul.innerHTML = "";
     (b.retain || []).forEach((r) => ul.appendChild(el("li", { text: r })));
