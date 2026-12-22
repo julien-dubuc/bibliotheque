@@ -347,7 +347,7 @@ function catPage(c) {
   <main class="wrap bp" style="--hue:${c.hue}">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="${rel}">Bibliothèque</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(c.label)}</span></nav>
     <header class="cat-hero">
-      <p class="kicker" style="color:var(--c)">Thème · ${plural(list.length, "livre", "livres")}</p>
+      <p class="kicker" style="color:var(--ct)">Thème · ${plural(list.length, "livre", "livres")}</p>
       <h1>${esc(c.label)} <span>: ${list.length > 1 ? "les livres que j'ai lus" : "le livre que j'ai lu"}</span></h1>
       <p class="intro">${list.length > 1 ? `${list.length} livres` : "Un livre"} de ma bibliothèque sur ce thème${authors.length ? `, ${esc(de(authors.slice(0, 3).join(", ")))}${authors.length > 3 ? " et d'autres" : ""}` : ""} : chacun résumé en quelques lignes, avec les idées que j'en garde.</p>
       ${catNav(rel, c)}

@@ -130,10 +130,16 @@
     const f = state.filter;
     document.querySelectorAll("[data-book]").forEach((n) => {
       const b = byId[n.dataset.book];
-      const ok = matchesFilter(b);
-      n.classList.toggle("dim", !!f && !ok);
-      n.classList.toggle("lit", !!f && ok && n.classList.contains("spine"));
+      n.hidden = !matchesFilter(b);
     });
+    // Les étagères vides disparaissent ; un filtre par idée ou besoin réunit les couvertures en une seule grille.
+    document.querySelectorAll(".shelf").forEach((sec) => {
+      const total = sec.querySelectorAll("[data-book]").length, shown = sec.querySelectorAll("[data-book]:not([hidden])").length;
+      sec.hidden = !shown;
+      sec.querySelector(".c").textContent = shown < total ? shown + " sur " + total : plural(total, "livre", "livres");
+    });
+    $("library").classList.toggle("flat", !!f && f.type !== "cat" && state.view === "covers");
+    fitNotes();
     const bar = $("filterBar");
     bar.hidden = !f;
     if (f) {
@@ -149,6 +155,34 @@
     state.filter = same ? null : f;
     applyFilter();
     if (state.filter && scroll) $("etagere").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------- Idée mise en avant : occupe la place libre au bout d'une étagère ---------- */
+  function buildNote(c, list) {
+    const pool = [];
+    list.forEach((b) => (b.retain || []).forEach((r) => { if (r.length >= 30 && r.length <= 125) pool.push({ b, r }); }));
+    if (!pool.length) return null;
+    const pick = pool[hash(c.id + new Date().toDateString()) % pool.length]; // change chaque jour
+    const note = el("a", { class: "note", href: bookHref(pick.b) }, [
+      el("span", { class: "note-t", text: pick.r }),
+      el("span", { class: "note-b", text: "Ce que je retiens de " + pick.b.short })
+    ]);
+    note.addEventListener("click", (e) => plain(e) && (e.preventDefault(), openBook(pick.b, note)));
+    return note;
+  }
+  function fitNotes() {
+    document.querySelectorAll(".note").forEach((note) => {
+      const row = note.parentNode, n = row.querySelectorAll("[data-book]:not([hidden])").length;
+      if (row.classList.contains("spines")) { note.hidden = innerWidth < 900 || n > 9; return; }
+      note.hidden = true;
+      if (!n || $("library").classList.contains("flat")) return;
+      const cols = getComputedStyle(row).gridTemplateColumns.split(" ").length;
+      const free = (cols - (n % cols)) % cols;
+      note.hidden = free < 2;
+      note.style.gridColumn = "span " + Math.max(free, 1);
+      note.classList.toggle("wide", free > 2);
+      note.classList.toggle("xl", free > 3);
+    });
   }
 
   /* ---------- Rendu de l'étagère ---------- */
@@ -182,6 +216,8 @@
           s.addEventListener("click", (e) => plain(e) && (e.preventDefault(), openBook(b, s)));
           row.appendChild(s);
         });
+        const note = buildNote(c, list);
+        if (note) row.appendChild(note);
         sec.appendChild(row);
         sec.appendChild(el("div", { class: "ledge" }));
       } else {
@@ -195,6 +231,8 @@
           grid.appendChild(card);
           if (io) io.observe(cover); else loadCover(cover);
         });
+        const note = buildNote(c, list);
+        if (note) grid.appendChild(note);
         sec.appendChild(grid);
       }
       sec.style.setProperty("--hue", c.hue);
@@ -217,7 +255,7 @@
     });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (state.view === "shelf") fitSpines(); });
-  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (state.view === "shelf") fitSpines(); }, 150); });
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (state.view === "shelf") fitSpines(); fitNotes(); }, 150); });
 
   function setView(v) {
     state.view = v;
