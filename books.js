@@ -462,7 +462,7 @@ window.BOOKS = [
       "Accueillir ce qui est : difficulté ou réussite, tout est leçon.",
       "Écouter son corps et son cœur."
     ],
-    q: "The Power of Now", site: "https://www.eckharttolle.com"
+    q: "The Power of Now"
   },
   {
     title: "L'art de la méditation", author: "Matthieu Ricard", cat: "philo", tags: ["meditation", "presence", "bonheur"],
@@ -507,7 +507,7 @@ window.BOOKS = [
       "Se libérer de ses peurs et des attentes sociales pour se concentrer sur l'intérieur.",
       "Repérer les coïncidences qui ne doivent rien au hasard."
     ],
-    q: "Way of the Peaceful Warrior", site: "https://www.danmillman.com"
+    q: "Way of the Peaceful Warrior"
   },
   {
     title: "La Prophétie des Andes", author: "James Redfield", cat: "romans", tags: ["sens", "reves", "croyances"],

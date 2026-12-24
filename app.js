@@ -96,14 +96,20 @@
     const b = box._book, img = new Image();
     img.decoding = "async";
     img.alt = "Couverture de " + b.title;
-    img.onload = () => { if (img.naturalWidth > 40) { box.innerHTML = ""; box.appendChild(img); } };
+    img.onload = () => { if (img.naturalWidth > 40) { box.innerHTML = ""; box.appendChild(img); box.classList.add("ok"); } };
     img.onerror = () => { if (!b.cover && /\.webp$/.test(img.src)) img.src = "covers/" + b.id + ".jpg"; };
     img.src = coverUrl(b); // si le fichier n'existe pas, la couverture de remplacement reste affichée
   }
 
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { loadCover(e.target); io.unobserve(e.target); } });
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          loadCover(e.target); io.unobserve(e.target);
+          // Sur téléphone, les étagères défilent sur le côté : on prépare les deux couvertures suivantes.
+          let card = e.target.parentNode;
+          for (let i = 0; i < 2 && (card = card.nextElementSibling); i++) { const c = card.querySelector(".cover"); if (c) loadCover(c); }
+        });
       }, { rootMargin: "400px" })
     : null;
 
@@ -139,6 +145,7 @@
       sec.querySelector(".c").textContent = shown < total ? shown + " sur " + total : plural(total, "livre", "livres");
     });
     $("library").classList.toggle("flat", !!f && f.type !== "cat" && state.view === "covers");
+    $("library").classList.toggle("one", !!f && f.type === "cat"); // un seul thème : grille complète, même sur téléphone
     fitNotes();
     const bar = $("filterBar");
     bar.hidden = !f;
@@ -176,7 +183,9 @@
       if (row.classList.contains("spines")) { note.hidden = innerWidth < 900 || n > 9; return; }
       note.hidden = true;
       if (!n || $("library").classList.contains("flat")) return;
-      const cols = getComputedStyle(row).gridTemplateColumns.split(" ").length;
+      const cs = getComputedStyle(row);
+      if (cs.display === "flex") { note.hidden = n > 1; note.classList.remove("wide", "xl"); return; } // rangée qui défile : l'idée comble une étagère d'un seul livre
+      const cols = cs.gridTemplateColumns.split(" ").length;
       const free = (cols - (n % cols)) % cols;
       note.hidden = free < 2;
       note.style.gridColumn = "span " + Math.max(free, 1);
@@ -294,6 +303,23 @@
     });
   }
 
+  /* Idée du jour : une ligne discrète en bas de l'en-tête, la même toute la journée. */
+  function renderDaily() {
+    const pool = [];
+    BOOKS.forEach((b) => (b.retain || []).forEach((r) => {
+      // Assez courte pour tenir sur une ligne, et compréhensible sans connaître le livre (« Il se donne… » ne l'est pas).
+      if (r.length >= 28 && r.length <= 88 && !/^(Ils?|Elles?) (?!faut|n'y a|y a)|^Ce n'est|, il |Nemo/.test(r)) pool.push({ b, r });
+    }));
+    if (!pool.length) return;
+    const pick = pool[hash("jour " + new Date().toDateString()) % pool.length], a = $("daily");
+    a.href = bookHref(pick.b);
+    a.appendChild(el("span", { class: "daily-k", text: "Idée du jour" }));
+    a.appendChild(el("span", { class: "daily-t", text: pick.r }));
+    a.appendChild(el("span", { class: "daily-b", text: pick.b.short }));
+    a.addEventListener("click", (e) => plain(e) && (e.preventDefault(), openBook(pick.b, null)));
+    a.hidden = false;
+  }
+
   /* Mur de couvertures qui défile doucement derrière le titre (décoratif). */
   function renderWall() {
     const wall = $("heroWall");
@@ -366,6 +392,7 @@
     bookDlg.style.setProperty("--hue", cat.hue);
     const holder = $("bCover"); holder.innerHTML = "";
     const cover = buildCover(b); holder.appendChild(cover); loadCover(cover);
+    $("bBg").style.backgroundImage = 'url("' + coverUrl(b) + '")'; // la couverture floutée sert de fond
 
     $("bTag").textContent = cat.label;
     $("bTitle").textContent = b.title;
@@ -378,14 +405,15 @@
     const its = INTENTS.filter((it) => it.tags.some((t) => (b.tags || []).indexOf(t) !== -1)).slice(0, 3);
     its.forEach((it) => {
       const chip = el("button", { type: "button", text: it.label });
-      chip.addEventListener("click", () => { bookDlg.close(); chooseIntent(it); });
+      chip.addEventListener("click", () => chooseIntent(it));
       forBox.appendChild(chip);
     });
     $("bForWrap").hidden = !its.length;
 
     const cta = $("bCta"); cta.innerHTML = "";
-    cta.appendChild(el("a", { class: "btn primary big", href: amazonUrl(b), target: "_blank", rel: "noopener sponsored nofollow", html: "Voir sur Amazon <span aria-hidden=\"true\">→</span>" }));
-    if (SITE.affiliateTag) cta.appendChild(el("small", { class: "aff", text: "Lien affilié" }));
+    const buy = el("span", { class: "buy" }, [el("a", { class: "btn primary big", href: amazonUrl(b), target: "_blank", rel: "noopener sponsored nofollow", html: "Voir sur Amazon <span aria-hidden=\"true\">→</span>" })]);
+    if (SITE.affiliateTag) buy.appendChild(el("small", { class: "aff", text: "Lien affilié" }));
+    cta.appendChild(buy);
     if (b.site) cta.appendChild(el("a", { class: "btn", href: b.site, target: "_blank", rel: "noopener", text: "Site de l'auteur" }));
     const share = el("button", { class: "btn icon", type: "button", title: "Copier le lien", "aria-label": "Copier le lien", html: LINK_ICON });
     share.addEventListener("click", () => {
@@ -406,8 +434,7 @@
     $("bRelWrap").hidden = !list.length;
     $("bCount").textContent = (BOOKS.indexOf(b) + 1) + " / " + BOOKS.length;
     bookDlg.querySelector(".b-info").scrollTop = 0;
-    bookDlg.scrollTop = 0;
-    try { history.replaceState(null, "", "#livre-" + b.id); } catch (e) {}
+    bookDlg.querySelector(".b-grid").scrollTop = 0;
   }
 
   /* Ouverture : la fenêtre part de la couverture cliquée et grandit jusqu'au centre.
@@ -435,11 +462,39 @@
     }
   }
 
-  function openBook(b, srcEl) {
+  /* Historique : ouvrir une fiche ajoute une étape, pour que le bouton « retour » ferme la fiche
+     au lieu de quitter la bibliothèque. Passer d'un livre à l'autre n'en ajoute pas.
+     mode : "keep" (lien direct vers une fiche), "none" (l'adresse est déjà la bonne). */
+  let leaving = false, afterClose = null;
+  const cleanUrl = () => location.pathname + location.search;
+  function track(b, wasOpen, mode) {
+    if (mode === "none") return;
+    const own = !!(history.state && history.state.own), url = "#livre-" + b.id;
+    try {
+      if (wasOpen || mode === "keep") history.replaceState({ own: own }, "", url);
+      else history.pushState({ own: true }, "", url);
+    } catch (e) {}
+  }
+  const bookInUrl = () => { const m = /^#livre-(.+)$/.exec(location.hash); return m && byId[m[1]]; };
+  function closeBook(then) { afterClose = then || null; bookDlg.close(); leaveBook(); }
+  // Remet l'adresse de la bibliothèque. Sans effet si c'est déjà fait : l'événement « close » peut arriver en retard.
+  function leaveBook() {
+    if (leaving || !bookInUrl()) return;
+    if (history.state && history.state.own) { leaving = true; history.back(); return; } // la suite se fait dans « popstate »
+    try { history.replaceState(null, "", cleanUrl()); } catch (e) {}
+    runAfterClose();
+  }
+  function runAfterClose() {
+    const f = afterClose; afterClose = null;
+    if (f) requestAnimationFrame(() => requestAnimationFrame(f)); // laisse le navigateur remettre la page en place
+  }
+
+  function openBook(b, srcEl, mode) {
     const wasOpen = bookDlg.open;
     const dir = wasOpen && current ? (BOOKS.indexOf(b) >= BOOKS.indexOf(current) ? 1 : -1) : 0;
     current = b;
     fillBook(b);
+    track(b, wasOpen, mode);
     if (!wasOpen) bookDlg.showModal();
     animateIn(wasOpen ? null : srcEl, dir);
   }
@@ -447,18 +502,25 @@
     if (!current) return;
     openBook(BOOKS[(BOOKS.indexOf(current) + d + BOOKS.length) % BOOKS.length], null);
   }
-  $("bClose").addEventListener("click", () => bookDlg.close());
+  $("bClose").addEventListener("click", () => closeBook());
   $("bPrev").addEventListener("click", () => stepBook(-1));
   $("bNext").addEventListener("click", () => stepBook(1));
-  bookDlg.addEventListener("click", (e) => { if (e.target === bookDlg) bookDlg.close(); });
-  bookDlg.addEventListener("close", () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
+  bookDlg.addEventListener("click", (e) => { if (e.target === bookDlg) closeBook(); });
+  bookDlg.addEventListener("close", () => { if (!bookDlg.open) leaveBook(); }); // touche Échap
+  addEventListener("popstate", () => {
+    leaving = false;
+    const b = bookInUrl();
+    if (b) openBook(b, null, "none");
+    else if (bookDlg.open) bookDlg.close();
+    runAfterClose();
+  });
   document.addEventListener("keydown", (e) => {
     if (!bookDlg.open) return;
     if (e.key === "ArrowRight") stepBook(1);
     else if (e.key === "ArrowLeft") stepBook(-1);
   });
 
-    function randomBook() {
+  function randomBook() {
     let b; do { b = BOOKS[Math.floor(Math.random() * BOOKS.length)]; } while (BOOKS.length > 1 && b === current);
     openBook(b, null);
   }
@@ -533,9 +595,11 @@
 
   function chooseIntent(it) {
     palette.close();
-    const ids = intentBooks(it).map((b) => b.id);
-    state.filter = null;
-    setFilter({ type: "ids", id: "intent-" + it.id, ids: ids, label: it.label }, true);
+    const go = () => {
+      state.filter = null;
+      setFilter({ type: "ids", id: "intent-" + it.id, ids: intentBooks(it).map((b) => b.id), label: it.label }, true);
+    };
+    if (bookDlg.open) closeBook(go); else go();
   }
 
   function renderPalette() {
@@ -643,9 +707,9 @@
         const legal = [];
     if (SITE.affiliateTag) legal.unshift("Les liens vers Amazon sont des liens affiliés : en tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour toi.");
     $("legal").textContent = legal.join(" ");
-    renderHero(); renderWall(); renderIdeas(); renderSocial(); renderLibrary();
-    const m = /^#livre-(.+)$/.exec(location.hash);
-    if (m && byId[m[1]]) openBook(byId[m[1]], null);
+    renderHero(); renderDaily(); renderWall(); renderIdeas(); renderSocial(); renderLibrary();
+    const b = bookInUrl();
+    if (b) openBook(b, null, "keep");
   }
 
   init();

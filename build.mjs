@@ -278,7 +278,7 @@ function bookPage(b) {
         <ul class="b-retain bp-retain">${(b.retain || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
         ${its.length ? `<h2>À lire si tu veux…</h2><ul class="bp-for">${its.map((x) => `<li>${esc(x.label)}</li>`).join("")}</ul>` : ""}
         <div class="b-cta">
-          <a class="btn primary big" href="${esc(amazonUrl(b))}" target="_blank" rel="noopener sponsored nofollow">Voir sur Amazon <span aria-hidden="true">→</span></a>${SITE.affiliateTag ? `<small class="aff">Lien affilié</small>` : ""}
+          <span class="buy"><a class="btn primary big" href="${esc(amazonUrl(b))}" target="_blank" rel="noopener sponsored nofollow">Voir sur Amazon <span aria-hidden="true">→</span></a>${SITE.affiliateTag ? `<small class="aff">Lien affilié</small>` : ""}</span>
           ${b.site ? `<a class="btn" href="${esc(b.site)}" target="_blank" rel="noopener">Site de l'auteur</a>` : ""}
           <button class="btn bp-share" type="button" data-share>Partager</button>
         </div>
@@ -349,7 +349,7 @@ function catPage(c) {
     <header class="cat-hero">
       <p class="kicker" style="color:var(--ct)">Thème · ${plural(list.length, "livre", "livres")}</p>
       <h1>${esc(c.label)} <span>: ${list.length > 1 ? "les livres que j'ai lus" : "le livre que j'ai lu"}</span></h1>
-      <p class="intro">${list.length > 1 ? `${list.length} livres` : "Un livre"} de ma bibliothèque sur ce thème${authors.length ? `, ${esc(de(authors.slice(0, 3).join(", ")))}${authors.length > 3 ? " et d'autres" : ""}` : ""} : chacun résumé en quelques lignes, avec les idées que j'en garde.</p>
+      <p class="intro">${list.length > 1 ? `${list.length} livres` : "Un livre"} de ma bibliothèque sur ce thème${authors.length ? `, ${esc(de(authors.slice(0, 3).join(", ")))}${authors.length > 3 ? " et d'autres" : ""}` : ""} : ${list.length > 1 ? "chacun résumé" : "résumé"} en quelques lignes, avec les idées que j'en garde.</p>
       ${catNav(rel, c)}
     </header>
     <ol class="cat-list">
@@ -408,7 +408,7 @@ function legalPage() {
     <p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br><a href="https://github.com" rel="noopener">github.com</a></p>
 
     ${SITE.affiliateTag ? `<h2>Liens affiliés</h2>
-    <p>Les boutons « Voir sur Amazon » sont des liens affiliés, signalés par la mention « Lien affilié ». En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change rien au prix payé, ; le choix des livres comme leurs résumés restent personnels.</p>` : ""}
+    <p>Les boutons « Voir sur Amazon » sont des liens affiliés, signalés par la mention « Lien affilié ». En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change rien au prix payé ; le choix des livres comme leurs résumés restent personnels.</p>` : ""}
 
     <h2>Propriété intellectuelle</h2>
     <p>Les résumés, les idées retenues et le code du site sont de ${esc(SITE.name)}. Les couvertures, titres et marques des livres appartiennent à leurs éditeurs et auteurs respectifs ; elles ne sont affichées que pour identifier les ouvrages. Si vous êtes ayant droit et souhaitez qu'une image soit retirée, écrivez-moi : elle le sera rapidement.</p>
